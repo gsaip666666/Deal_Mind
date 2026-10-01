@@ -1,6 +1,12 @@
 const DashboardComponent = {
   async render() {
     try {
+      const currentUser = JSON.parse(
+        localStorage.getItem('dealmind_user') || '{}'
+      );
+
+      const userName = currentUser.name || 'User';
+
       const data = await DealMindAPI.getDeals();
       const activeDeals = data.active_deals || 24;
       const pipelineVal = (data.total_pipeline || 2400000) / 1000000;
@@ -9,7 +15,7 @@ const DashboardComponent = {
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Good morning, Alex</h1>
+            <h1 class="page-title">Good morning, ${userName}</h1>
             <p class="page-subtitle">Here's what needs your attention today — 3 deals require Hindsight preparation.</p>
           </div>
           <button class="btn btn-flagship" onclick="App.openPrepareMeetingModal(1)">
@@ -156,4 +162,4 @@ const DashboardComponent = {
       }
     });
   }
-};
+}
