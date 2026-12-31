@@ -240,3 +240,5 @@ All tests verify health, pipeline data, Hindsight recall, note extraction, memor
 - **Backend**: Ready to deploy on Render / Railway / Fly.io / Docker.
 - **Database**: Connect to Supabase PostgreSQL simply by setting `DATABASE_URL=postgresql://...`.
 - **Frontend**: Served automatically by FastAPI, or can be deployed to Vercel/Netlify as static assets pointing to the API.
+
+(Built for the Hackathon)
